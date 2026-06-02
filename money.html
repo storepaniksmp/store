@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Topup Money</title>
+    <style>
+        body { background: linear-gradient(135deg, #4b0082, #00d2ff); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #fff; font-family: sans-serif; }
+        .card { background: rgba(0,0,0,0.7); padding: 30px; border-radius: 20px; width: 300px; text-align: center; }
+        .btn-beli { background: #00ff00; padding: 15px; width: 100%; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>💰 TOPUP MONEY</h2>
+    <input type="number" id="nominal" placeholder="Masukkan Rp" oninput="hitung()" style="width:100%; padding:10px; margin:10px 0; border-radius:5px;">
+    <p>Hasil: <b id="hasil">0 M</b></p>
+    <small>5000 Rp = 1 M (Max 99 M)</small><br><br>
+    <button class="btn-beli" onclick="beli()">BELI SEKARANG</button>
+    <br><br><a href="store.html" style="color:#00d2ff;">⬅️ KEMBALI</a>
+</div>
+<script>
+    function hitung() {
+        let val = Math.floor(document.getElementById('nominal').value / 5000);
+        document.getElementById('hasil').innerHTML = (val > 99 ? 99 : val) + " M";
+    }
+    function beli() {
+        let n = document.getElementById('nominal').value;
+        window.location.href = "https://api.whatsapp.com/send?phone=6283846509300&text=Mau+topup+Money+Rp+" + n;
+    }
+</script>
+</body>
+</html>
